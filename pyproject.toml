@@ -1,0 +1,69 @@
+[project]
+name = "agentic-rag-langgraph"
+version = "0.1.0"
+description = "Reference implementation of Agentic RAG with LangGraph: self-correcting retrieval, quality scoring, query rewriting, gap detection."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { text = "MIT" }
+authors = [{ name = "Sergei Nikonov" }]
+
+dependencies = [
+    "langgraph>=0.2.0",
+    "langchain>=0.3.0",
+    "langchain-community>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "langchain-chroma>=0.1.4",
+    "chromadb>=0.5.0",
+    "sentence-transformers>=3.0.0",
+    "pymupdf>=1.24.0",
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "tavily-python>=0.5.0",
+    "typer>=0.12.0",
+    "rich>=13.7.0",
+    "numpy>=1.26.0",
+    "python-dotenv>=1.0.0",
+    "langchain-huggingface>=1.2.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ragas>=0.2.0",
+    "datasets>=2.20.0",
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
+
+[project.scripts]
+arag = "agentic_rag.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agentic_rag"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true
+warn_return_any = false
+files = ["src/agentic_rag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "integration: tests that hit real APIs (skipped by default in CI)",
+]

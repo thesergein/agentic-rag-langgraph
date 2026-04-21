@@ -1,0 +1,37 @@
+# Secrets
+.env
+.env.local
+
+# Vector store
+.chroma/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtualenvs
+.venv/
+venv/
+env/
+
+# Eval outputs (generated)
+evals/RESULTS.md
+evals/runs/
+
+# Editor / OS / agent tools
+.DS_Store
+.idea/
+.vscode/
+.claude/
+*.swp
